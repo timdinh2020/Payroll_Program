@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Susan",
+    "rate": 180,
+    "option": 1,
+    "comm": "5/10",
+    "income": 3600,
+    "worked_days": 12
+  },
+  {
+    "name": "Mary",
+    "rate": 0,
+    "option": 2,
+    "comm": "6/10",
+    "income": 3400,
+    "worked_days": 11
+  },
+  {
+    "name": "John",
+    "rate": 0,
+    "option": 2,
+    "comm": "5/10",
+    "income": 3000,
+    "worked_days": 10
+  }
+]
