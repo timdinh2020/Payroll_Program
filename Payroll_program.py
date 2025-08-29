@@ -127,20 +127,6 @@ def update_employee():
       return
   print(f"Employee '{name}' not found.")
 
-# Function to calculate pay based on option
-def calculate_pay(option, rate, comm, days=0, sales=2500):
-  if option == 1:  # Daily rate
-    pay = rate * days
-  elif option == 2:  # Commission
-    # Split the commission string into two parts
-    split_comm = comm.split('/')
-    if len(split_comm) == 2:
-      comm_rate = float(split_comm[0]) / float(split_comm[1])
-      #print(comm_rate)
-      pay = sales * comm_rate
-    else:
-      raise ValueError("Invalid commission format. Use 'X/Y' format.")
-  return pay
 
 # Payroll program function
 def Payroll_program():
