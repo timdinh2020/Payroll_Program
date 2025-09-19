@@ -12,7 +12,7 @@ from pymongo import MongoClient
 from datetime import datetime
 
 # Connect to MongoDB
-client = MongoClient("mongodb://localhost:27018")
+client = MongoClient("mongodb://localhost:27019")
 db = client['payroll_db']
 collection = db['employees']
 
@@ -42,13 +42,13 @@ def add_employee():
         print("Invalid option. Please enter 1 or 2.")
         continue
       comm = input("Enter commission (e.g., 5/10) or leave blank if not applicable: ") if option == 2 else ""
-      worked_days = int(input("Enter number of worked days: ")) if option == 1 else 0
-      income = float(input("Enter income amount: ")) if option == 2 else 0
+      worked_days = int(input("Enter number of worked days: "))
+      income = float(input("Enter income amount: "))
       break
     except ValueError:
       print("Invalid input. Please enter numeric values where required.")
 
-  new_emp = Employee(name, rate, option, comm, worked_days, income)
+  new_emp = Employee(name, rate, option, comm, income, worked_days)
   emp_list.append(new_emp)
   # Also add to MongoDB
   emp_data = {
@@ -122,7 +122,7 @@ def update_employee():
       else:
           print("Invalid choice.")
           return
-      emp.display_info()
+      emp.return_info()
       print("Employee updated successfully.")
       return
   print(f"Employee '{name}' not found.")
@@ -130,7 +130,7 @@ def update_employee():
 
 # Payroll program function
 def Payroll_program():
-  #code here
+
   print("Welcome to Payroll Program")
 
   total_pay = 0
@@ -142,8 +142,6 @@ def Payroll_program():
 
   # Calculate and display pay for each employee
   for emp in emp_list:
-    emp.display_info()
-    
     if emp.option == 1:  # Daily rate
       pay = emp.rate * emp.worked_days
     elif emp.option == 2:  # Commission
@@ -166,6 +164,7 @@ def Payroll_program():
     report += str(emp.return_info()) + "\nPay for {emp.name}: ${pay:.2f}\n".format(emp=emp, pay=pay)
   
   print(f"Total payroll for all employees: ${total_pay:.2f}\n")
+
   report += "====================\n"
   report += f"Total payroll for all employees: ${total_pay:.2f}\n"
   report += "--------------------\n"
@@ -183,7 +182,7 @@ def Payroll_program():
   return
 
 
-### Call the Payroll program function
+
 while True:
   print("\nPayroll Menu:")
   print("1. View Employees")
@@ -198,7 +197,7 @@ while True:
     # Code to view employees
     print("Viewing employees...")
     for emp in emp_list:
-      emp.display_info()
+      emp.return_info()
   elif choice == "2":
     # Code to calculate payroll
     Payroll_program()
@@ -216,3 +215,4 @@ while True:
     break
   else:
     print("Invalid choice. Please try again.")
+

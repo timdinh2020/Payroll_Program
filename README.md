@@ -40,4 +40,7 @@ For more details, run:
 mongod --version
 ```
 
-This program uses Mongodb localhost
+This program uses Mongodb localhost, if there is an error with Mongodb, try these fixes:
+
+- changing the port for mongod
+- removes lock file for mongod
